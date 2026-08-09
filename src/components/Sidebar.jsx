@@ -19,7 +19,7 @@ export default function Sidebar({ activeTab, setActiveTab, profile, onOpenNewCas
   ];
 
   return (
-    <aside style={{
+    <aside className="desktop-sidebar" style={{
       width: '250px',
       backgroundColor: '#FFFFFF',
       borderRight: '1px solid #E6DFD3',
@@ -136,7 +136,7 @@ export default function Sidebar({ activeTab, setActiveTab, profile, onOpenNewCas
         border: '1px solid #E6DFD3'
       }}>
         <div style={{ fontSize: '0.825rem', fontWeight: 700, color: '#3D2514' }}>
-          {profile?.name || 'Advocate'}
+          {profile?.name || 'Adv. Gajendra Sharma'}
         </div>
         <div style={{ fontSize: '0.72rem', color: '#65564A' }}>
           Enr: {profile?.barEnrollment}

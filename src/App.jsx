@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import Sidebar from './components/Sidebar';
 import Header from './components/Header';
+import MobileBottomNav from './components/MobileBottomNav';
 import Dashboard from './components/Dashboard';
 import Cases from './components/Cases';
 import Clients from './components/Clients';
@@ -20,7 +21,7 @@ import { loadAppData, saveAppData } from './utils/storage';
 
 export default function App() {
   const [appData, setAppData] = useState(() => loadAppData());
-  const [activeTab, setActiveTab] = useState('dashboard');
+  const [activeTab, setActiveTab] = useState('hearings');
   const [searchQuery, setSearchQuery] = useState('');
 
   // Modals state
@@ -75,7 +76,6 @@ export default function App() {
         ? prev.cases.map(c => c.id === caseObj.id ? caseObj : c)
         : [caseObj, ...prev.cases];
 
-      // Update client agreed fee if modified
       const updatedClients = prev.clients.map(cl => {
         if (cl.id === caseObj.clientId) {
           return {
@@ -104,7 +104,6 @@ export default function App() {
     setAppData(prev => {
       const updatedPayments = [paymentObj, ...prev.payments];
 
-      // Update paid amounts in client & case
       const updatedClients = prev.clients.map(cl => {
         if (cl.id === paymentObj.clientId) {
           return { ...cl, paidFee: (Number(cl.paidFee) || 0) + Number(paymentObj.amount) };
@@ -127,7 +126,6 @@ export default function App() {
       };
     });
 
-    // Auto show receipt
     setSelectedReceipt(paymentObj);
     setIsReceiptModalOpen(true);
   };
@@ -192,7 +190,7 @@ export default function App() {
 
   return (
     <div className="app-container">
-      {/* Sidebar Navigation */}
+      {/* Desktop Sidebar Navigation */}
       <Sidebar
         activeTab={activeTab}
         setActiveTab={setActiveTab}
@@ -299,6 +297,9 @@ export default function App() {
           )}
         </main>
       </div>
+
+      {/* Mobile Bottom Navigation Bar for Mobile Phones */}
+      <MobileBottomNav activeTab={activeTab} setActiveTab={setActiveTab} />
 
       {/* Modals Container */}
       <ClientModal
