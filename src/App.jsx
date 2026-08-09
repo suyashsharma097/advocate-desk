@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import Sidebar from './components/Sidebar';
 import Header from './components/Header';
+import CategoriesBar from './components/CategoriesBar';
 import MobileBottomNav from './components/MobileBottomNav';
 import Dashboard from './components/Dashboard';
 import Cases from './components/Cases';
@@ -190,27 +190,26 @@ export default function App() {
 
   return (
     <div className="app-container">
-      {/* Desktop Sidebar Navigation */}
-      <Sidebar
+      {/* Flipkart Style Royal Navy Header */}
+      <Header
+        searchQuery={searchQuery}
+        setSearchQuery={setSearchQuery}
         activeTab={activeTab}
-        setActiveTab={setActiveTab}
-        profile={profile}
+        onOpenPaymentModal={() => setIsPaymentModalOpen(true)}
+        onOpenWhatsAppHub={() => setActiveTab('whatsapp')}
         onOpenNewCase={() => openNewCaseModal()}
-        onOpenNewClient={() => openNewClientModal()}
+        todayHearingsCount={todayHearingsCount}
+        profile={profile}
       />
 
-      {/* Main Workspace Area */}
-      <div className="main-content">
-        <Header
-          searchQuery={searchQuery}
-          setSearchQuery={setSearchQuery}
-          activeTab={activeTab}
-          onOpenPaymentModal={() => setIsPaymentModalOpen(true)}
-          onOpenWhatsAppHub={() => setActiveTab('whatsapp')}
-          todayHearingsCount={todayHearingsCount}
-        />
+      {/* Flipkart Category Pills Quick Navigation */}
+      <CategoriesBar
+        activeTab={activeTab}
+        setActiveTab={setActiveTab}
+      />
 
-        {/* View Router */}
+      {/* Main Content Workspace */}
+      <div className="main-content">
         <main>
           {activeTab === 'dashboard' && (
             <Dashboard

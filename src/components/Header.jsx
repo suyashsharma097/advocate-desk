@@ -1,5 +1,5 @@
 import React from 'react';
-import { Search, Plus, MessageSquare } from 'lucide-react';
+import { Search, Plus, MessageSquare, Scale, User, ShieldCheck } from 'lucide-react';
 
 export default function Header({ 
   searchQuery, 
@@ -7,75 +7,115 @@ export default function Header({
   activeTab, 
   onOpenPaymentModal, 
   onOpenWhatsAppHub,
-  todayHearingsCount
+  onOpenNewCase,
+  todayHearingsCount,
+  profile
 }) {
-  const getTabTitle = () => {
-    switch (activeTab) {
-      case 'hearings': return { title: 'Next Case Dates & Schedule', subtitle: 'View upcoming court dates & send WhatsApp reminders' };
-      case 'cases': return { title: 'Case Files & Details', subtitle: 'Search case files, court names, judges & legal sections' };
-      case 'clients': return { title: 'Client Records & Fee Status', subtitle: 'Client contacts, total agreed fees & pending dues' };
-      case 'fees': return { title: 'Fee Payment Logs', subtitle: 'Track fee collections & printable receipts' };
-      case 'whatsapp': return { title: 'WhatsApp Message Center', subtitle: 'Custom WhatsApp templates for hearing dates & fee dues' };
-      case 'ai': return { title: 'AI Legal Assistant', subtitle: 'Study case facts & get strategy suggestions' };
-      default: return { title: 'Advocate Work Assistant', subtitle: 'Simple & Quick Legal Workspace' };
-    }
-  };
-
-  const { title, subtitle } = getTabTitle();
-
   return (
     <header style={{
-      backgroundColor: '#FFFFFF',
-      borderBottom: '1px solid #E6DFD3',
-      padding: '1rem 2rem',
+      backgroundColor: '#2874F0',
+      color: '#FFFFFF',
+      padding: '0.75rem 1.5rem',
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'space-between',
-      gap: '1rem'
+      gap: '1.25rem',
+      boxShadow: '0 2px 4px 0 rgba(0, 0, 0, 0.2)'
     }}>
-      <div>
-        <h2 className="font-serif" style={{ fontSize: '1.35rem', fontWeight: 700, color: '#3D2514' }}>
-          {title}
-        </h2>
-        <p style={{ fontSize: '0.8rem', color: '#65564A' }}>
-          {subtitle}
-        </p>
+      
+      {/* Flipkart Style Logo Branding */}
+      <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', minWidth: '220px' }}>
+        <div style={{
+          width: '36px',
+          height: '36px',
+          borderRadius: '4px',
+          backgroundColor: '#FFFFFF',
+          color: '#2874F0',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          fontWeight: 800
+        }}>
+          <Scale size={22} />
+        </div>
+        <div>
+          <div style={{
+            fontSize: '1.2rem',
+            fontWeight: 800,
+            color: '#FFFFFF',
+            fontStyle: 'italic',
+            lineHeight: 1
+          }}>
+            Advocate<span style={{ color: '#FFE500' }}>Desk</span>
+          </div>
+          <div style={{ fontSize: '0.68rem', color: '#F0F0F0', opacity: 0.9, fontStyle: 'italic' }}>
+            Adv. Gajendra Sharma <span style={{ color: '#FFE500', fontWeight: 800 }}>Plus ✦</span>
+          </div>
+        </div>
       </div>
 
-      <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-        {/* Search Bar */}
-        <div style={{ position: 'relative', width: '250px' }}>
-          <Search size={15} style={{ position: 'absolute', left: '0.75rem', top: '50%', transform: 'translateY(-50%)', color: '#96877B' }} />
-          <input
-            type="text"
-            placeholder="Search case no, client, court..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="form-input"
-            style={{ paddingLeft: '2.2rem', height: '36px', fontSize: '0.85rem' }}
-          />
-        </div>
+      {/* Flipkart Style Central Search Bar */}
+      <div style={{ flex: 1, maxWidth: '520px', position: 'relative' }}>
+        <input
+          type="text"
+          placeholder="Search for cases, client names, court names, sections..."
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          className="form-input"
+          style={{
+            paddingLeft: '1rem',
+            paddingRight: '2.5rem',
+            height: '36px',
+            fontSize: '0.85rem',
+            backgroundColor: '#FFFFFF',
+            color: '#212121',
+            borderRadius: '2px',
+            border: 'none'
+          }}
+        />
+        <Search size={18} style={{ position: 'absolute', right: '0.75rem', top: '50%', transform: 'translateY(-50%)', color: '#2874F0' }} />
+      </div>
 
-        {/* WhatsApp Message Templates button */}
+      {/* Header Quick Action Buttons */}
+      <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
         <button
-          onClick={onOpenWhatsAppHub}
-          className="btn btn-secondary btn-sm"
-          style={{ height: '36px' }}
+          onClick={onOpenNewCase}
+          className="btn btn-primary btn-sm"
+          style={{ height: '34px', fontSize: '0.78rem' }}
         >
-          <MessageSquare size={15} style={{ color: '#25D366' }} />
-          <span>WhatsApp Templates</span>
+          <Plus size={14} /> + New Case
         </button>
 
-        {/* Record Payment Button */}
         <button
           onClick={onOpenPaymentModal}
           className="btn btn-amber btn-sm"
-          style={{ height: '36px' }}
+          style={{ height: '34px', fontSize: '0.78rem', backgroundColor: '#FF9F00' }}
         >
-          <Plus size={15} />
-          <span>Record Fee Payment</span>
+          <Plus size={14} /> Payment
+        </button>
+
+        <button
+          onClick={onOpenWhatsAppHub}
+          className="btn btn-whatsapp btn-sm"
+          style={{ height: '34px', fontSize: '0.78rem' }}
+        >
+          <MessageSquare size={14} /> WhatsApp
+          {todayHearingsCount > 0 && (
+            <span style={{
+              backgroundColor: '#FFFFFF',
+              color: '#25D366',
+              fontSize: '0.68rem',
+              fontWeight: 900,
+              padding: '0.1rem 0.35rem',
+              borderRadius: '999px',
+              marginLeft: '0.25rem'
+            }}>
+              {todayHearingsCount}
+            </span>
+          )}
         </button>
       </div>
+
     </header>
   );
 }
